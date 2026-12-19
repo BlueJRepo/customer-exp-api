@@ -25,17 +25,17 @@ public class CustomerController {
 
 	@GetMapping("/customers")
 	public List<Customer> listCustomer() {
-		log.info("listCustomer .start\n");
+		log.info("listCustomer .start");
 	    List<Customer> customerList = customerService.listCustomers();
-	    log.info("listCustomer .end\n");
+	    log.info("listCustomer .end");
 	    return customerList;
 	}
 	
 	@GetMapping("/customers-async")
 	public CompletableFuture<List<Customer>> listCustomerAsync() {
-		log.info("listCustomerAsync .start\n");
+		log.info("listCustomerAsync .start");
 		CompletableFuture<List<Customer>> customerList = customerService.listCustomerAsync();
-	    log.info("listCustomerAsync .end\n");
+	    log.info("listCustomerAsync .end");
 	    return customerList;
 	}
 	

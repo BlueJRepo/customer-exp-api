@@ -42,7 +42,7 @@ public class CustomerServiceImpl implements CustomerService {
 	@Override
 	public CompletableFuture<List<Customer>> listCustomerAsync() {
 		log.info("listCustomerAsync .starts");
-		CompletableFuture<List<Customer>>  listCustomerAsync = CompletableFuture.supplyAsync(() -> customerList, CompletableFuture.delayedExecutor(1_1000, TimeUnit.MILLISECONDS));
+		CompletableFuture<List<Customer>>  listCustomerAsync = CompletableFuture.supplyAsync(() -> customerList, CompletableFuture.delayedExecutor(1_000, TimeUnit.MILLISECONDS));
 		log.info("listCustomerAsync .ends");
 		return listCustomerAsync;
 	}
