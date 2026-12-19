@@ -1,6 +1,8 @@
 package au.com.bluej.api.service;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.IntStream;
 import org.springframework.stereotype.Service;
 import au.com.bluej.api.model.Customer;
@@ -28,13 +30,21 @@ public class CustomerServiceImpl implements CustomerService {
 	@Override
 	public List<Customer> listCustomers() {
 		try {
-			log.info("Thread sleeping .starts\n");
+			log.info("Thread sleeping .starts");
 			Thread.sleep(1_000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
-			log.info("Thread sleeping .ends\n");
+			log.info("Thread sleeping .ends");
 		}
 		return customerList;
+	}
+
+	@Override
+	public CompletableFuture<List<Customer>> listCustomerAsync() {
+		log.info("listCustomerAsync .starts");
+		CompletableFuture<List<Customer>>  listCustomerAsync = CompletableFuture.supplyAsync(() -> customerList, CompletableFuture.delayedExecutor(1_1000, TimeUnit.MILLISECONDS));
+		log.info("listCustomerAsync .ends");
+		return listCustomerAsync;
 	}
 
 }
