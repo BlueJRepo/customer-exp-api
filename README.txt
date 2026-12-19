@@ -1,6 +1,3 @@
-https://www.youtube.com/watch?v=RIMSmwTl8Iw
-https://www.youtube.com/watch?v=OcUAyTY2V7g
-
 1. @EnableAsync allows application to run asynchronously using the built in container thread pool 
    eg. Tomcat has a a thread pool of 200 OS threads which is 1.0Mb to 1.5 Mb per thread.
    
