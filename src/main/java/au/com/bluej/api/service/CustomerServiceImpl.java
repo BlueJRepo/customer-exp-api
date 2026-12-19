@@ -27,7 +27,13 @@ public class CustomerServiceImpl implements CustomerService {
 
 	@Override
 	public List<Customer> listCustomers() {
-		// TODO Auto-generated method stub
+		try {
+			log.info("Thread sleeping .starts\n");
+			Thread.sleep(1_000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			log.info("Thread sleeping .ends\n");
+		}
 		return customerList;
 	}
 

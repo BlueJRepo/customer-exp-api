@@ -24,7 +24,10 @@ public class CustomerController {
 
 	@GetMapping
 	public List<Customer> listCustomer() {
-	    return customerService.listCustomers();
+		log.info("listCustomer .start\n");
+	    List<Customer> customerList = customerService.listCustomers();
+	    log.info("listCustomer .end\n");
+	    return customerList;
 	}
 	
 	@GetMapping("/{customerId}")
